@@ -6,7 +6,7 @@ The data structure for a SlugName includes the slug identifier and the display n
 
 | Property | Type   | Description                                                                  |
 |----------|--------|------------------------------------------------------------------------------|
-| slug     | String | An identifier for the refereced data. It is used in URLs and some API calls. |
+| slug     | String | An identifier for the referenced data. It is used in URLs and some API calls. |
 | name     | String | The display name of the game.                                                |
 
 ### Example
@@ -67,7 +67,7 @@ The data structure for a ProjectType defines a supported project type for a give
 ```
 
 ## GameVersion
-The data structure for a GameVersion includes the relevant information about a specific version of a game. This information is only accurate to the degree neccesary for our systems to function. For example the release date of a version may be off by a few hours, or even days. 
+The data structure for a GameVersion includes the relevant information about a specific version of a game. This information is only accurate to the degree necessary for our systems to function. For example the release date of a version may be off by a few hours, or even days. 
 
 | Property | Type   | Description                        |
 |----------|--------|------------------------------------|
