@@ -178,3 +178,79 @@ The data structure for ImageSource describes an image source.
     "type": "image/png"
 }
 ```
+
+## Project
+The data structure for Project represents a user generated project.
+| Property     | Type          | Description                                                                                   |
+|:-------------|:--------------|:----------------------------------------------------------------------------------------------|
+| id           | Long          | The internal ID of the project. This is commonly used as a simple way to reference a project. |
+| name         | String        | The display name of the project.                                                              |
+| slug         | String        | The slug identifier for the project. This can sometimes be used to reference the project.     |
+| logo         | String        | A URL that points to the project's display image / logo.                                      |
+| downloads    | Long          | The number of downloads for the project.                                                      |
+| createdAt    | Long          | The timestamp for when the project was created.                                               |
+| updatedAt    | Long          | The timestamp for when the project was last updated.                                          |
+| tags         | [SlugName[]](#slugname)    | An array of tags that have been applied to the project.                                       |
+| game         | [SlugName](#slugname)      | Reference info for the game that this project is for.                                         |
+| contributors | [Contributor[]](#contributor) | User data of those who contributed to the project.                                            |
+
+### Project Example
+```json
+{
+    "id": 1,
+    "name": "The Project Name",
+    "slug": "project-slug",
+    "summary": "A description of the project and what it does.",
+    "logo": "https://cdn.diluv.dev/games/game-slug/type-slug/1/logo.png",
+    "downloads": 143,
+    "createdAt": 1426128779000,
+    "updatedAt": 1605260309000,
+    "tags": [
+        {
+            "slug": "tag-slug",
+            "name": "The Tag Name"
+        }
+    ],
+    "game": {
+        "slug": "game-slug",
+        "name": "The Game Name"
+    },
+    "projectType": {
+        "slug": "type-slug",
+        "name": "The Type Name"
+    },
+    "contributors": [
+        {
+            "role": "owner",
+            "userId": 1,
+            "username": "username",
+            "displayName": "Username",
+            "avatarURL": "https://cdn.diluv.dev/users/username/avatar.png",
+            "createdAt": 1599804030000
+        }
+    ]
+}
+```
+
+## Contributor
+The data for a user who has contributed to a specific project. 
+
+| Property  | Type   | Description                                           |
+|-----------|--------|-------------------------------------------------------|
+| role      | String | The role that the user has on the project.            |
+| userId    | Long   | The internal ID of the user.                          |
+| username  | String | The username of the user.                             |
+| avatarURL | String | The profile image of the user.                        |
+| createdAt | Long   | The timestamp of when the user created their account. |
+
+### Contributor Example
+```json
+{
+    "role": "owner",
+    "userId": 1,
+    "username": "username",
+    "displayName": "Username",
+    "avatarURL": "https://cdn.diluv.dev/users/username/avatar.png",
+    "createdAt": 1599804030000
+}
+```
