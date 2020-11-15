@@ -254,3 +254,26 @@ The data for a user who has contributed to a specific project.
     "createdAt": 1599804030000
 }
 ```
+
+### FileInfo
+| Property            | Type          | Description                                                 |
+|:--------------------|:--------------|:------------------------------------------------------------|
+| id                  | Long          | An internal ID used to reference the file.                  |
+| name                | String        | The display name of the file.                               |
+| downloadURL         | String        | The URL used to download the file.                          |
+| size                | Long          | The byte size of the file.                                  |
+| changelog           | String        | The changelog entry for the file.                           |
+| sha512              | String        | A SHA 512 hash of the file.                                 |
+| downloads           | Long          | The download count for this specific file.                  |
+| releaseType         | String        | The release status of the file.                             |
+| classifier          | String        | The type of file being uploaded.                            |
+| updatedAt           | Long          | The timestamp of when the file was last updated.            |
+| createdAt           | Long          | The timestamp of when the file was created.                 |
+| dependencies        | ???           | An array of relations with other projects.                  |
+| gameVersions        | GameVersion[] | An array of game versions that the file is compatible with. |
+| gameSlug            | String        | The slug of the game that this project is for.              |
+| projectTypeSlug     | String        | The type of project that this is.                           |
+| projectSlug         | String        | The slug of the project that owns this file.                |
+| uploaderUserId      | Long          | The ID of the user who uploaded the file.                   |
+| uploaderUsername    | String        | The username of the user who uploaded the file.             |
+| uploaderDisplayName | String        | The display name of the user who uploaded the file.         |
