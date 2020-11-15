@@ -25,11 +25,62 @@ The data structure for a Game describes important information about the game its
 |:-------------------|:--------------|:-----------------------------------------------------------------------------------------------------------------------------|
 | url                | String        | The official URL for the game. In some cases this may just be the storefront page.                                           |
 | logoURL            | ???           |                                                                                                                              |
-| projectTypes       | [ProjectType[]](https://github.com/Diluv/Diluv-API/wiki/Data-Structures#projecttype) | An array of supported project types.                                                                                         |
-| versions           | [GameVersion[]](https://github.com/Diluv/Diluv-API/wiki/Data-Structures#gameversion) | An array of supported game versions.                                                                                         |
+| projectTypes       | [ProjectType[]](#projecttype) | An array of supported project types.                                                                                         |
+| versions           | [GameVersion[]](#gameversion) | An array of supported game versions.                                                                                         |
 | defaultProjectType | String        | The slug of the default project type. In the site this is used to determine what the first page is when you click on a game. |
 | slug               | String        | An identifier for the game that is used in URLs and some API calls.                                                          |
 | name               | String        | The proper display name for the game.                                                                                        |
+
+### Game Version Example
+```json
+{
+  "slug": "game-slug",
+  "name": "Name of the Game",
+  "url": "https://example.com",
+  "logoURL": {
+    "fallback": {
+      "src": "https://cdn.diluv.dev/games/game-slug/logo.png",
+      "type": "image/png"
+    },
+    "sources": [
+      {
+        "src": "https://cdn.diluv.dev/games/game-slug/logo.webp",
+        "type": "image/webp"
+      }
+    ]
+  },
+  "projectTypes": [
+    {
+      "game": {
+        "slug": "game-slug",
+        "name": "Name of the Game"
+      },
+      "tags": [
+        {
+          "slug": "a-tag-slug",
+          "name": "Name of Tag Slug"
+        }
+      ],
+      "loaders": [
+        {
+          "name": "The Loader Name",
+          "slug": "loader-slug"
+        }
+      ],
+      "slug": "a-type-slug",
+      "name": "Name of Type"
+    }
+  ],
+  "versions": [
+    {
+      "version": "1.0.4.2",
+      "type": "release",
+      "released": 1597140826000
+    }
+  ],
+  "defaultProjectType": "a-type-slug"
+}
+```
 
 ## ProjectType
 The data structure for a ProjectType defines a supported project type for a given game.
@@ -38,11 +89,11 @@ The data structure for a ProjectType defines a supported project type for a give
 |----------|------------|-----------------------------------------------------------------------------|
 | slug     | String     | An identifier for the project type that is used in URLs and some API calls. |
 | name     | String     | The display name of the project type.                                       |
-| game     | [SlugName](https://github.com/Diluv/Diluv-API/wiki/Data-Structures#slugname)   | Reference data for the game that this is for.                               |
-| loaders  | [SlugName[]](https://github.com/Diluv/Diluv-API/wiki/Data-Structures#slugname) | Reference data for the supported loader formats.                            |
-| tags     | [SlugName[]](https://github.com/Diluv/Diluv-API/wiki/Data-Structures#slugname) | Reference data for the supported project tags/categories.                   |
+| game     | [SlugName](#slugname)   | Reference data for the game that this is for.                               |
+| loaders  | [SlugName[]](#slugname) | Reference data for the supported loader formats.                            |
+| tags     | [SlugName[]](#slugname) | Reference data for the supported project tags/categories.                   |
 
-### Example
+### Project Type Example
 ```json
 {
     "slug": "type-slug",
@@ -75,7 +126,7 @@ The data structure for a GameVersion includes the relevant information about a s
 | type     | String | The type of version this was.      |
 | released | Long   | The time the version was released. |
 
-### Example
+### Game Version Example
 ```json
 {
     "version": "0.10.12a",
