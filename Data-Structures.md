@@ -21,13 +21,15 @@ The data structure for a SlugName includes the slug identifier and the display n
 ## Game
 The data structure for a Game describes important information about the game itself. It also includes important information about how the Diluv platform can interact with the game.
 
-| Property           | Type          | Description                                                                                                                  |
-|:-------------------|:--------------|:-----------------------------------------------------------------------------------------------------------------------------|
-| url                | String        | The official URL for the game. In some cases this may just be the storefront page.                                           |
-| logoURL            | ???           |                                                                                                                              |
-| projectTypes       | [ProjectType[]](#projecttype) | An array of supported project types.                                                                                         |
-| versions           | [GameVersion[]](#gameversion) | An array of supported game versions.                                                                                         |
-| defaultProjectType | String        | The slug of the default project type. In the site this is used to determine what the first page is when you click on a game. |
+| Property           | Type                              | Description                                                                                                                  |
+|:-------------------|:----------------------------------|:-----------------------------------------------------------------------------------------------------------------------------|
+| url                | String                            | The official URL for the game. In some cases this may just be the storefront page.                                           |
+| logoURL            | [FormattedImage](#formattedimage) | The display image for the game. These are often available in a variety of formats.                                           |
+| projectTypes       | [ProjectType[]](#projecttype)     | An array of supported project types.                                                                                         |
+| versions           | [GameVersion[]](#gameversion)     | An array of supported game versions.                                                                                         |
+| defaultProjectType | String                            | The slug of the default project type. In the site this is used to determine what the first page is when you click on a game. |
+| slug               | String                            | An identifier for the game that is used in URLs and some API calls.                                                          |
+| name               | String                            | The proper display name for the game.                                                                                        |
 | slug               | String        | An identifier for the game that is used in URLs and some API calls.                                                          |
 | name               | String        | The proper display name for the game.                                                                                        |
 
@@ -133,4 +135,46 @@ The data structure for a GameVersion includes the relevant information about a s
     "type": "alpha",
     "released": 1242511200000
 }
+```
 
+## FormattedImage
+The data structure of FormattedImage describes an image that is available in a variety of formats. These are primarily used to provide different qualities and compression levels depending on the use case.
+
+| Property | Type          | Description                                                                    |
+|:---------|:--------------|:-------------------------------------------------------------------------------|
+| fallback | [ImageSource](#imagesource)   | The image source that should be used if you don't care about the alternatives. |
+| sources  | [ImageSource[]](#imagesource) | An array of all the available sources for this image.                          |
+
+### Formatted Image Example
+
+```json
+{
+    "fallback": {
+        "src": "https://example.com/someimage.png",
+        "type": "image/png"
+    },
+    "sources": [
+        {
+            "src": "https://example.com/someimage.png",
+            "type": "image/png"
+        }
+    ]
+}
+```
+
+## ImageSource
+The data structure for ImageSource describes an image source.
+
+| Property | Type   | Description                                                                                        |
+|----------|--------|----------------------------------------------------------------------------------------------------|
+| src      | String | The direct image source. This will often be a URL but in some cases it may also be base64 encoded. |
+| type     | String | The mime type of the image being served.                                                           |
+
+### Image Source Example
+
+```json
+{
+    "src": "https://example.com/someimage.png",
+    "type": "image/png"
+}
+```
